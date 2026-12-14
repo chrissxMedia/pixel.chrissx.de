@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { LinkCard } from "cmdesigns";
+import { Card } from "cmdesigns";
 import BlogTitle from "./BlogTitle.astro";
 
 export type Props = CollectionEntry<"blog">;
@@ -24,13 +24,13 @@ preview = preview
 ---
 
 <li {lang}>
-    <LinkCard
+    <Card
         href={`/blog/${id}`}
         highlightBackground="linear-gradient(45deg, rgb(var(--transblue)), rgb(var(--transpink)))"
     >
         <BlogTitle {pub} {lang}><h3>{title}</h3></BlogTitle>
         <p>{preview}</p>
-    </LinkCard>
+    </Card>
 </li>
 
 <style>
@@ -38,7 +38,7 @@ preview = preview
         list-style: none;
         line-height: 1.4;
     }
-    li > :global(.cm-link-card[data-frame] > .content) {
+    li > :global(.cm-card[data-frame] > .content) {
         padding: 1rem 1.3rem;
     }
     li :global(time) {

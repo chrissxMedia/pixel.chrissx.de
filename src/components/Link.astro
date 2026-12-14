@@ -1,5 +1,5 @@
 ---
-import { LinkCard } from "cmdesigns";
+import { Card } from "cmdesigns";
 import type { HTMLAttributes } from "astro/types";
 
 export type Props = HTMLAttributes<"a"> & {
@@ -11,13 +11,13 @@ const { image, subtitle, ...attributes } = Astro.props;
 ---
 
 <li>
-    <LinkCard {...attributes} class="card">
+    <Card {...attributes} class="card">
         {image && <img src={image} alt="" width="48" height="48" loading="lazy" />}
         <span>
             <strong><slot /></strong>
             {subtitle && <small>{subtitle}</small>}
         </span>
-    </LinkCard>
+    </Card>
 </li>
 
 <style>
